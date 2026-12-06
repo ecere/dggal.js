@@ -37,5 +37,12 @@
     "tsd": "^0.33.0",
     "typescript": "^5.9.3",
     "wait-on": "^9.0.1"
+  },
+  "browser": {
+    "module": false,
+    "fs": false,
+    "path": false,
+    "url": false,
+    "crypto": false
   }
 }
