@@ -27,7 +27,8 @@
     "serve": "http-server web -p 8000",
     "launch": "wait-on http://localhost:8000 && open-cli http://localhost:8000/",
     "start:build": "node -e \"require('fs').existsSync('dist/dggal.js') && require('fs').existsSync('dist/libdggal.js') ? process.exit(0) : process.exit(1)\" || npm run build",
-    "start": "npm run start:build && npm run prepare:web && concurrently \"npm run serve\" \"npm run launch\""
+    "start": "npm run start:build && npm run prepare:web && concurrently \"npm run serve\" \"npm run launch\"",
+    "postbuild": "node -e \"const fs=require('fs');const f='dist/libdggal.js';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/import\\(.module.\\)/g,m=>m.replace('import(','import(/* webpackIgnore: true */ ')))\""
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
